@@ -22,6 +22,14 @@ Tailwind v3 is used for its mature `rgb(var(--token) / <alpha-value>)` color API
 
 Each phase increments the patch or minor version, updates `CHANGELOG.md`, receives a Conventional Commit and annotated tag, and is pushed to `main`. Version `1.0.0` is reserved for the completed definition of done. Tags are pushed alongside commits so the repository history shows traceable releases.
 
+## Separate Next.js caches
+
+`next dev` writes to `.next-dev` and `next build` writes to `.next-build`. Build verification previously removed the shared `.next` directory while a development server was running, corrupting its webpack cache. Separate directories make lint/test/build verification safe to run at any time. Both are ignored by Git and Prettier.
+
+## Static export deep links
+
+Demo project and task routes are pre-rendered through `generateStaticParams()`. Routes for locally created records cannot be known at build time; a static-host fallback strategy is added during the responsive polish phase so refreshed deep links still resolve to the app shell.
+
 ## No server-side data access
 
 Static export forbids server routes. All reads and writes go through `lib/storage.ts` and Zustand `persist`; export/import is generated in the browser with `Blob` and `URL.createObjectURL`.

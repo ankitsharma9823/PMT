@@ -3,5 +3,7 @@ dist
 out
 coverage
 .next
+.next-build
+.next-dev
 *.local
 package-lock.json

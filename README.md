@@ -39,7 +39,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>. The app seeds three demo projects on first run. No environment variables are required.
+Open <http://localhost:3000>. The app seeds three demo projects on first run. No environment variables are required. Development and production builds use separate `.next-dev` and `.next-build` caches, so running builds while the dev server is open is safe.
 
 ## Scripts
 

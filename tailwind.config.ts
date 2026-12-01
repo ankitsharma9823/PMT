@@ -39,6 +39,20 @@ export default {
       boxShadow: {
         overlay: '0 18px 50px -12px rgb(10 15 18 / 0.35)',
       },
+      keyframes: {
+        'slide-in': {
+          from: { opacity: '0', transform: 'translateX(12px)' },
+          to: { opacity: '1', transform: 'translateX(0)' },
+        },
+        'toast-in': {
+          from: { opacity: '0', transform: 'translateY(8px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+      },
+      animation: {
+        'slide-in': 'slide-in 180ms ease-out',
+        'toast-in': 'toast-in 160ms ease-out',
+      },
     },
   },
   plugins: [],

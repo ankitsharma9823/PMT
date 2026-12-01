@@ -5,7 +5,18 @@ import tseslint from 'typescript-eslint';
 import prettier from 'eslint-config-prettier';
 
 export default tseslint.config(
-  { ignores: ['dist', 'out', 'coverage', 'node_modules', '.next', 'next-env.d.ts'] },
+  {
+    ignores: [
+      'dist',
+      'out',
+      'coverage',
+      'node_modules',
+      '.next',
+      '.next-build',
+      '.next-dev',
+      'next-env.d.ts',
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
