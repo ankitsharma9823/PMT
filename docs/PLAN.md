@@ -4,47 +4,47 @@ Version: 1.0 · Status: agreed before implementation · Last reviewed: 2026-12-0
 
 ## Product shape
 
-Taskboard is an offline-first, single-user project board. It behaves like a calm workbench rather than a bright consumer app: ink-toned surfaces, hairline borders, one copper accent, tabular figures, and small uppercase section labels. No account, network, or server is involved. Data lives in one persisted Zustand store.
+Taskboard is an offline-first, single-user project board built with Next.js App Router and `output: 'export'`. It behaves like a calm workbench rather than a bright consumer app: ink-toned surfaces, hairline borders, one copper accent, tabular figures, and small uppercase section labels. No account, network, or server is involved. Data lives in one persisted Zustand store.
 
 ## Palette (named hex values)
 
 ### Light theme
 
-| Token | Hex | Role |
-| --- | --- | --- |
-| `bg` | `#F4F2ED` | warm paper canvas |
-| `surface` | `#FFFFFF` | raised cards and panels |
-| `surfaceAlt` | `#EAE7DF` | column wells, subtle inset areas |
-| `text` | `#20262B` | primary copy (14.5:1 on surface) |
-| `muted` | `#5F6B70` | secondary copy (5.2:1 on surface) |
-| `border` | `#D8D5CC` | hairline structure |
-| `borderStrong` | `#B9B4A7` | focus-adjacent structure |
-| `accent` | `#A4471F` | copper action, focus ring, active tab (5.6:1 on white) |
-| `accentSoft` | `#F6E7DE` | selected row / chip background |
-| `onAccent` | `#FFFFFF` | text on accent buttons |
-| `success` | `#276749` | done state (5.4:1 on white) |
-| `warning` | `#8F5B0A` | due-soon state (5.6:1 on white) |
-| `danger` | `#A52828` | overdue / destructive (6.1:1 on white) |
-| `info` | `#265D81` | informational badges (6.3:1 on white) |
+| Token          | Hex       | Role                                                   |
+| -------------- | --------- | ------------------------------------------------------ |
+| `bg`           | `#F4F2ED` | warm paper canvas                                      |
+| `surface`      | `#FFFFFF` | raised cards and panels                                |
+| `surfaceAlt`   | `#EAE7DF` | column wells, subtle inset areas                       |
+| `text`         | `#20262B` | primary copy (14.5:1 on surface)                       |
+| `muted`        | `#5F6B70` | secondary copy (5.2:1 on surface)                      |
+| `border`       | `#D8D5CC` | hairline structure                                     |
+| `borderStrong` | `#B9B4A7` | focus-adjacent structure                               |
+| `accent`       | `#A4471F` | copper action, focus ring, active tab (5.6:1 on white) |
+| `accentSoft`   | `#F6E7DE` | selected row / chip background                         |
+| `onAccent`     | `#FFFFFF` | text on accent buttons                                 |
+| `success`      | `#276749` | done state (5.4:1 on white)                            |
+| `warning`      | `#8F5B0A` | due-soon state (5.6:1 on white)                        |
+| `danger`       | `#A52828` | overdue / destructive (6.1:1 on white)                 |
+| `info`         | `#265D81` | informational badges (6.3:1 on white)                  |
 
 ### Dark theme
 
-| Token | Hex | Role |
-| --- | --- | --- |
-| `bg` | `#14191C` | deep ink canvas |
-| `surface` | `#1D2427` | raised cards and panels |
-| `surfaceAlt` | `#252E32` | column wells, inset areas |
-| `text` | `#EDF0EE` | primary copy (14:1 on surface) |
-| `muted` | `#A6B1B3` | secondary copy (7:1 on surface) |
-| `border` | `#374247` | hairline structure |
-| `borderStrong` | `#526067` | focus-adjacent structure |
-| `accent` | `#EAA070` | copper action on dark (8:1 on surface) |
-| `accentSoft` | `#3A2A21` | selected row background |
-| `onAccent` | `#1A100B` | text on accent buttons |
-| `success` | `#79C79C` | done state |
-| `warning` | `#E5B45F` | due-soon state |
-| `danger` | `#F08C8C` | overdue / destructive |
-| `info` | `#8FC2E4` | informational badges |
+| Token          | Hex       | Role                                   |
+| -------------- | --------- | -------------------------------------- |
+| `bg`           | `#14191C` | deep ink canvas                        |
+| `surface`      | `#1D2427` | raised cards and panels                |
+| `surfaceAlt`   | `#252E32` | column wells, inset areas              |
+| `text`         | `#EDF0EE` | primary copy (14:1 on surface)         |
+| `muted`        | `#A6B1B3` | secondary copy (7:1 on surface)        |
+| `border`       | `#374247` | hairline structure                     |
+| `borderStrong` | `#526067` | focus-adjacent structure               |
+| `accent`       | `#EAA070` | copper action on dark (8:1 on surface) |
+| `accentSoft`   | `#3A2A21` | selected row background                |
+| `onAccent`     | `#1A100B` | text on accent buttons                 |
+| `success`      | `#79C79C` | done state                             |
+| `warning`      | `#E5B45F` | due-soon state                         |
+| `danger`       | `#F08C8C` | overdue / destructive                  |
+| `info`         | `#8FC2E4` | informational badges                   |
 
 Priority colors are semantic tokens layered with a shape/text glyph so status is never color-only: low `◆` + muted, medium `◆◆` + info, high `▲` + warning, urgent `!!` + danger. Status uses a filled/empty square plus a text label.
 
