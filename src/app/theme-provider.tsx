@@ -3,7 +3,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { ThemeMode } from '@/types';
-import { applyTheme, readTheme, resolveTheme, writeTheme } from '@/lib/theme';
+import { applyTheme, resolveTheme } from '@/lib/theme';
+import { useAppStore } from '@/store';
 
 interface ThemeContextValue {
   theme: ThemeMode;
@@ -13,12 +14,11 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-/** Applies the selected color scheme and tracks system changes. */
+/** Applies the persisted color scheme and tracks system changes. */
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>(() =>
-    typeof window === 'undefined' ? 'system' : readTheme(),
-  );
-  const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>('light');
+  const theme = useAppStore((state) => state.settings.theme);
+  const updateSettings = useAppStore((state) => state.updateSettings);
+  const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>(() => resolveTheme(theme));
 
   useEffect(() => {
     applyTheme(theme);
@@ -31,10 +31,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     return () => media.removeEventListener('change', handleChange);
   }, [theme]);
 
-  const setTheme = useCallback((next: ThemeMode) => {
-    setThemeState(next);
-    writeTheme(next);
-  }, []);
+  const setTheme = useCallback(
+    (next: ThemeMode) => updateSettings({ theme: next }),
+    [updateSettings],
+  );
 
   const value = useMemo(
     () => ({ theme, resolvedTheme, setTheme }),

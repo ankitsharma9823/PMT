@@ -4,7 +4,23 @@ All notable changes are documented here. Format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
-Planned: persistence and seed data in phase 3, then feature work through phase 10.
+Planned: projects and kanban board in phase 4, then task drawer, list/calendar, reports, and settings.
+
+## [0.3.0] - 2026-12-01
+
+### Added
+
+- Single Zustand store composed of project, column, task, label, settings, and system slices.
+- Safe `localStorage` adapter with `try/catch` on every read and write.
+- zod validation, schema versioning, and `migrate()` with seed-data fallback.
+- Deterministic demo data: 3 projects, 12 columns, 11 labels, 35 tasks, subtasks, and comments.
+- Selector hooks, hydration gating, and JSON import/reset actions.
+- Data model and architecture documentation with Mermaid diagrams.
+- Unit tests for storage, migration, ordering, and every store action group (96% overall coverage).
+
+### Changed
+
+- Theme state now comes from the persisted settings slice instead of a separate storage key.
 
 ## [0.2.0] - 2026-12-01
 

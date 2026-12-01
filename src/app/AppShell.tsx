@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { ChartNoAxesCombined, FolderKanban, House, Settings2 } from 'lucide-react';
 import { CommandPalette } from '@/components/ui/CommandPalette';
 import type { CommandItem } from '@/components/ui/CommandPalette';
+import { useHasHydrated } from '@/store/hooks';
 import { AppSkeleton } from './AppSkeleton';
 import { MobileNav } from './MobileNav';
 import { Sidebar } from './Sidebar';
@@ -14,12 +15,11 @@ import { Topbar } from './Topbar';
 /** Application frame shared by all routes. */
 export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
-  const [hydrated, setHydrated] = useState(false);
+  const hydrated = useHasHydrated();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const openCommand = useCallback(() => setPaletteOpen(true), []);
 
   useEffect(() => {
-    setHydrated(true);
     window.addEventListener('taskboard:open-command', openCommand);
     return () => window.removeEventListener('taskboard:open-command', openCommand);
   }, [openCommand]);
