@@ -17,8 +17,13 @@ export function useDialog(open: boolean, onClose: () => void) {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const dialog = dialogRef.current;
-    const first = dialog ? getFocusableElements(dialog)[0] : undefined;
-    first?.focus();
+    const active = document.activeElement;
+    // Keep focus on an autofocused control inside the dialog instead of the
+    // close button, but still grab focus when the dialog opens unfocused.
+    const alreadyInside = dialog !== null && active !== null && dialog.contains(active);
+    if (dialog && !alreadyInside) {
+      getFocusableElements(dialog)[0]?.focus();
+    }
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {

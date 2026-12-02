@@ -30,6 +30,10 @@ Each phase increments the patch or minor version, updates `CHANGELOG.md`, receiv
 
 Demo project and task routes are pre-rendered through `generateStaticParams()`. Routes for locally created records cannot be known at build time; a static-host fallback strategy is added during the responsive polish phase so refreshed deep links still resolve to the app shell.
 
+## `dynamicParams` is not set to `false` (phase 4)
+
+`export const dynamicParams = false` is omitted from `projects/[id]/page.tsx`, even though it would 404 unknown ids. With `output: 'export'`, Next.js 14.2 computes `fallback = !segments.some(s => s.config.dynamicParams === false)` in `buildAppStaticPaths`, then the dev server maps that to `fallbackMode` and throws `Page "..." is missing exported function "generateStaticParams()"` whenever `fallbackMode !== 'static'`. Setting `dynamicParams: false` therefore makes every project detail page fail in `next dev` with a misleading error, while `next build` still succeeds. Unknown ids are handled by the static host's 404 instead; in dev they report a missing-param error, which is acceptable because the route list is fixed at build time.
+
 ## No server-side data access
 
 Static export forbids server routes. All reads and writes go through `lib/storage.ts` and Zustand `persist`; export/import is generated in the browser with `Blob` and `URL.createObjectURL`.

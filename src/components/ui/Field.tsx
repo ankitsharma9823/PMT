@@ -1,6 +1,6 @@
 'use client';
 
-import { useId } from 'react';
+import { forwardRef, useId } from 'react';
 import type { InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -29,14 +29,10 @@ function FieldHelp({ helpId, hint, error }: FieldExtras & { helpId: string }) {
 }
 
 /** Labelled single-line text control. */
-export function Input({
-  label,
-  hint,
-  error,
-  className,
-  id,
-  ...props
-}: InputHTMLAttributes<HTMLInputElement> & FieldExtras) {
+export const Input = forwardRef<
+  HTMLInputElement,
+  InputHTMLAttributes<HTMLInputElement> & FieldExtras
+>(function Input({ label, hint, error, className, id, ...props }, ref) {
   const ids = useFieldIds(id);
   return (
     <div>
@@ -46,6 +42,7 @@ export function Input({
         </label>
       )}
       <input
+        ref={ref}
         id={ids.id}
         aria-invalid={error ? true : undefined}
         aria-describedby={hint || error ? ids.helpId : undefined}
@@ -55,17 +52,13 @@ export function Input({
       <FieldHelp helpId={ids.helpId} hint={hint} error={error} />
     </div>
   );
-}
+});
 
 /** Labelled multiline text control. */
-export function Textarea({
-  label,
-  hint,
-  error,
-  className,
-  id,
-  ...props
-}: TextareaHTMLAttributes<HTMLTextAreaElement> & FieldExtras) {
+export const Textarea = forwardRef<
+  HTMLTextAreaElement,
+  TextareaHTMLAttributes<HTMLTextAreaElement> & FieldExtras
+>(function Textarea({ label, hint, error, className, id, ...props }, ref) {
   const ids = useFieldIds(id);
   return (
     <div>
@@ -75,6 +68,7 @@ export function Textarea({
         </label>
       )}
       <textarea
+        ref={ref}
         id={ids.id}
         aria-invalid={error ? true : undefined}
         aria-describedby={hint || error ? ids.helpId : undefined}
@@ -89,18 +83,13 @@ export function Textarea({
       <FieldHelp helpId={ids.helpId} hint={hint} error={error} />
     </div>
   );
-}
+});
 
 /** Labelled select control. */
-export function Select({
-  label,
-  hint,
-  error,
-  className,
-  id,
-  children,
-  ...props
-}: SelectHTMLAttributes<HTMLSelectElement> & FieldExtras) {
+export const Select = forwardRef<
+  HTMLSelectElement,
+  SelectHTMLAttributes<HTMLSelectElement> & FieldExtras
+>(function Select({ label, hint, error, className, id, children, ...props }, ref) {
   const ids = useFieldIds(id);
   return (
     <div>
@@ -110,6 +99,7 @@ export function Select({
         </label>
       )}
       <select
+        ref={ref}
         id={ids.id}
         aria-invalid={error ? true : undefined}
         aria-describedby={hint || error ? ids.helpId : undefined}
@@ -121,19 +111,19 @@ export function Select({
       <FieldHelp helpId={ids.helpId} hint={hint} error={error} />
     </div>
   );
-}
+});
 
 /** Labelled checkbox with a visible focus target. */
-export function Checkbox({
-  label,
-  className,
-  ...props
-}: InputHTMLAttributes<HTMLInputElement> & { label: string }) {
+export const Checkbox = forwardRef<
+  HTMLInputElement,
+  InputHTMLAttributes<HTMLInputElement> & { label: string }
+>(function Checkbox({ label, className, ...props }, ref) {
   return (
     <label
       className={cn('inline-flex cursor-pointer items-center gap-2 text-sm text-text', className)}
     >
       <input
+        ref={ref}
         type="checkbox"
         className="size-4 rounded border-border-strong accent-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         {...props}
@@ -141,4 +131,4 @@ export function Checkbox({
       <span>{label}</span>
     </label>
   );
-}
+});

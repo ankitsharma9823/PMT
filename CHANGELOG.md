@@ -4,7 +4,25 @@ All notable changes are documented here. Format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
-Planned: projects and kanban board in phase 4, then task drawer, list/calendar, reports, and settings.
+Planned: task drawer, list/calendar views, reports, and settings.
+
+## [0.4.0] - 2026-12-02
+
+### Added
+
+- Projects index with grid/list layouts, search, status filter, and create/edit/archive/delete dialogs.
+- Kanban board with mouse, touch, and keyboard drag and drop, column reorder, WIP limits, and aria-live announcements.
+- Board columns with quick task creation, drag handles, and destructive column delete confirmation.
+- Task cards with priority glyph badges, due-date labels, label chips, and subtask/comment counts.
+- Project detail route with Board/List/Calendar/Overview tabs and quick task creation dialog.
+- Date, filtering, and metric helpers for due-date classification, task/project filtering, and completion tracking.
+- Unit tests for date helpers, filters, metrics, destructive dialog behavior, and the project creation flow (37 tests, 97% overall coverage).
+
+### Fixed
+
+- Labelled fields now forward refs, so react-hook-form registers them; typed values were previously discarded and every form failed validation with "Required".
+- Dialogs no longer steal focus from an autofocused control to the close button.
+- `dynamicParams = false` removed from the project detail route; with `output: 'export'` it made every project page fail in `next dev` with a misleading "missing generateStaticParams" error.
 
 ## [0.3.0] - 2026-12-01
 
